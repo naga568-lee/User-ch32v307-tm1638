@@ -200,7 +200,7 @@ void TIM3_Init(void) {
     if((RCC->CFGR0 & RCC_PPRE1) != RCC_PPRE1_DIV1) timclk *= 2;
 
     tb.TIM_Prescaler     = (u16)(timclk / 10000 - 1);  // counter clock = 10 kHz
-    tb.TIM_Period        = 8000 - 1;                   // 8000 ticks = 0.8 s
+    tb.TIM_Period        = 38000 - 1;                  // 38000 ticks = 3.8 s
     tb.TIM_CounterMode   = TIM_CounterMode_Up;
     tb.TIM_ClockDivision = TIM_CKD_DIV1;
     TIM_TimeBaseInit(TIM3, &tb);
@@ -231,7 +231,7 @@ int main(void) {
     Test_AllDisplay();
     TM1638_ShowNumber(g_count);   // show 0 at start
 
-    printf("[C] entering counter mode: +1 every 0.8s\r\n");
+    printf("[C] entering counter mode: +1 every 3.8s\r\n");
     TIM3_Init();
 
     u32 prev_keys = 0;
